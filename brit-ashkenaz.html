@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f7fa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#182536" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="סדר ברית מילה מנוקד בנוסח אשכנז לקריאה בטלפון בזמן הטקס. פסוקי הפתיחה, ברכות המוהל ואבי הבן, קריאת השם ומי שבירך לתינוק.">
+  <title>נוסח הברית – סדר ברית מילה בנוסח אשכנז</title>
+  <link rel="canonical" href="https://mohel.vip/brit-ashkenaz.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="he_IL">
+  <meta property="og:site_name" content="ראובן בן יעקב">
+  <meta property="og:url" content="https://mohel.vip/brit-ashkenaz.html">
+  <meta property="og:title" content="סדר ברית מילה | נוסח אשכנז">
+  <meta property="og:description" content="הסדר המנוקד מפסוקי הפתיחה ועד ברכת מי שבירך, עם סימון דברי אבי הבן.">
+  <meta property="og:image" content="https://mohel.vip/img/brit-ashkenaz-v3-social.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="סדר ברית מילה בנוסח אשכנז וסמל האתר של ראובן בן יעקב">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --paper: #fffefb;
+      --wash: #e6eff5;
+      --ink: #20232d;
+      --navy: #17365b;
+      --muted: #4b5663;
+      --gold: #9c783d;
+      --rule: #d7cbaf;
+      --wine: #821b43;
+      --wine-wash: #fbf1f4;
+      --name-wash: #edf3f7;
+      --serif: "Noto Serif Hebrew", "New Peninim MT", David, "Times New Roman", serif;
+      --sans: system-ui, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: var(--serif);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #181e26;
+        --wash: #24394d;
+        --ink: #f2eee7;
+        --navy: #bedbf5;
+        --muted: #c4cbd2;
+        --gold: #dbb87c;
+        --rule: #665d4c;
+        --wine: #ffaec9;
+        --wine-wash: #30232e;
+        --name-wash: #253746;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; }
+    .wrap { width: min(calc(100% - clamp(2rem, 9vw, 4.5rem)), 39rem); margin-inline: auto; }
+    a { color: var(--navy); text-underline-offset: 0.22em; }
+    a:focus-visible { outline: 2px solid var(--navy); outline-offset: 4px; }
+
+    .masthead {
+      padding-block: clamp(1.5rem, 5vw, 3.25rem) 0.35rem;
+      border-block-start: 3px solid var(--gold);
+      background: radial-gradient(ellipse at top, var(--wash), transparent 78%);
+      text-align: center;
+    }
+    .seal {
+      display: grid;
+      place-items: center;
+      width: clamp(3.65rem, 9vw, 4.4rem);
+      aspect-ratio: 1;
+      margin: 0 auto 0.9rem;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      background: #fff;
+    }
+    .seal img { width: 65%; height: 65%; object-fit: contain; }
+    h1 {
+      margin: 0;
+      color: var(--navy);
+      font-size: clamp(2.45rem, 1.65rem + 3.8vw, 4rem);
+      line-height: 1.2;
+      text-wrap: balance;
+    }
+    .tradition { margin: 0.35rem 0 0.65rem; color: var(--muted); font: 500 clamp(1rem, 1.5vw, 1.17rem)/1.5 var(--sans); }
+
+    main { padding-block: 0.8rem 1.7rem; }
+    .reading-section { scroll-margin-block-start: 0.9rem; }
+    .reading-section + .reading-section { margin-block-start: clamp(2.35rem, 6vw, 3.7rem); }
+    h2 {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(0.65rem, 3vw, 1.3rem);
+      margin: 0 0 0.86rem;
+      color: var(--navy);
+      font-size: clamp(1.45rem, 1.16rem + 1vw, 1.9rem);
+      line-height: 1.35;
+      text-align: center;
+    }
+    h2::before, h2::after { content: ""; flex: 1 1 0; height: 1px; background: var(--rule); }
+    .reading-section:target > h2 { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 0.34em; }
+    h3 { margin: 1.18rem 0 0.25rem; color: var(--navy); font: 650 0.95rem/1.45 var(--sans); }
+    .prayer {
+      margin: 0.4rem 0 0;
+      font-size: clamp(1.45rem, 1.17rem + 1.3vw, 1.87rem);
+      line-height: 1.74;
+      overflow-wrap: break-word;
+    }
+    .prayer + .prayer { margin-block-start: 0.6rem; }
+    .father {
+      margin-block: 1.08rem 0.85rem;
+      padding: 0.7rem clamp(0.7rem, 2.5vw, 1.15rem);
+      border-inline-start: 2px solid var(--wine);
+      background: linear-gradient(to left, var(--wine-wash), transparent);
+      color: var(--wine);
+    }
+    .father h3 { color: inherit; margin-block-start: 0; }
+    .name-line { margin-block: 0.85rem; padding: 0.4rem 0.65rem; border-radius: 0.3rem; background: var(--name-wash); }
+    .name-slot { color: var(--navy); font-weight: 700; }
+    .page-footer { padding-block: 0.35rem 2.1rem; text-align: center; font: 400 0.95rem/1.45 var(--sans); }
+    .site-link { display: inline-grid; justify-items: center; gap: 0.2rem; padding: 0.4rem 0.85rem; text-decoration: none; }
+    .site-link .seal { width: 6rem; margin: 0 0 0.52rem; border: 2px solid var(--navy); }
+    .site-link strong { font-size: 1.08rem; }
+    .site-link-label { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <span class="seal"><img src="img/LogoSmall.png" alt="" width="86" height="95"></span>
+      <h1>סֵדֶר בְּרִית מִילָה</h1>
+      <p class="tradition">נוסח אשכנז</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="opening" class="reading-section" aria-labelledby="opening-title" tabindex="-1">
+      <h2 id="opening-title">פתיחת הברית</h2>
+      <p class="prayer"><strong>בָּרוּךְ</strong> הַבָּא.</p>
+      <p class="prayer">אַשְׁרֵי תִּבְחַר וּתְקָרֵב יִשְׁכֹּן חֲצֵרֶיךָ, נִשְׂבְּעָה בְּטוּב בֵּיתֶךָ קְדֹשׁ הֵיכָלֶךָ.</p>
+
+      <div class="father">
+        <h3>אבי הבן</h3>
+        <p class="prayer">שְׁמַע יִשְׂרָאֵל, אֲדֹנָ־י אֱ־לֹהֵינוּ אֲדֹנָ־י אֶחָד.</p>
+        <p class="prayer">אֲדֹנָ־י מֶלֶךְ, אֲדֹנָ־י מָלָךְ, אֲדֹנָ־י יִמְלֹךְ לְעוֹלָם וָעֶד.<br>אֲדֹנָ־י מֶלֶךְ, אֲדֹנָ־י מָלָךְ, אֲדֹנָ־י יִמְלֹךְ לְעוֹלָם וָעֶד.</p>
+        <p class="prayer">אָנָּא אֲדֹנָ־י הוֹשִׁיעָה נָּא.<br>אָנָּא אֲדֹנָ־י הוֹשִׁיעָה נָּא.</p>
+        <p class="prayer">אָנָּא אֲדֹנָ־י הַצְלִיחָה נָא.<br>אָנָּא אֲדֹנָ־י הַצְלִיחָה נָא.</p>
+      </div>
+
+      <h3>פסוקי הברית</h3>
+      <p class="prayer">וַיְדַבֵּר אֲדֹנָ־י אֶל מֹשֶׁה לֵּאמֹר. פִּינְחָס בֶּן אֶלְעָזָר בֶּן אַהֲרֹן הַכֹּהֵן הֵשִׁיב אֶת חֲמָתִי מֵעַל בְּנֵי יִשְׂרָאֵל, בְּקַנְאוֹ אֶת קִנְאָתִי בְּתוֹכָם, וְלֹא כִלִּיתִי אֶת בְּנֵי יִשְׂרָאֵל בְּקִנְאָתִי. לָכֵן אֱמֹר, הִנְנִי נֹתֵן לוֹ אֶת בְּרִיתִי שָׁלוֹם.</p>
+
+      <h3>כיסא של אליהו</h3>
+      <p class="prayer">זֶה הַכִּסֵּא שֶׁל אֵלִיָּהוּ הַנָּבִיא זָכוּר לַטּוֹב.</p>
+      <p class="prayer">לִישׁוּעָתְךָ קִוִּיתִי אֲדֹנָ־י. שִׂבַּרְתִּי לִישׁוּעָתְךָ אֲדֹנָ־י, וּמִצְוֹתֶיךָ עָשִׂיתִי.</p>
+      <p class="prayer">אֵלִיָּהוּ מַלְאַךְ הַבְּרִית, הִנֵּה שֶׁלְּךָ לְפָנֶיךָ, עֲמֹד עַל יְמִינִי וְסָמְכֵנִי.</p>
+      <p class="prayer">שִׂבַּרְתִּי לִישׁוּעָתְךָ אֲדֹנָ־י. שָׂשׂ אָנֹכִי עַל אִמְרָתֶךָ כְּמוֹצֵא שָׁלָל רָב. שָׁלוֹם רָב לְאֹהֲבֵי תוֹרָתֶךָ, וְאֵין לָמוֹ מִכְשׁוֹל.</p>
+      <p class="prayer">אַשְׁרֵי תִּבְחַר וּתְקָרֵב יִשְׁכֹּן חֲצֵרֶיךָ, נִשְׂבְּעָה בְּטוּב בֵּיתֶךָ קְדֹשׁ הֵיכָלֶךָ.</p>
+
+      <div class="father">
+        <h3>מינוי המוהל · אבי הבן</h3>
+        <p class="prayer">הִנְנִי מְמַנֶּה אוֹתְךָ שְׁלִיחַ מִצְוָה בִּמְקוֹמִי לָמוּל אֶת בְּנִי.</p>
+      </div>
+    </section>
+
+    <section id="blessings" class="reading-section" aria-labelledby="blessings-title" tabindex="-1">
+      <h2 id="blessings-title">ברכות המילה</h2>
+      <h3>ברכת המוהל</h3>
+      <p class="prayer"><strong>בָּרוּךְ</strong> אַתָּה אֲדֹנָ־י אֱ־לֹהֵינוּ מֶלֶךְ הָעוֹלָם, אֲשֶׁר קִדְּשָׁנוּ בְּמִצְוֹתָיו וְצִוָּנוּ עַל הַמִּילָה.</p>
+
+      <div class="father">
+        <h3>ברכת אבי הבן</h3>
+        <p class="prayer"><strong>בָּרוּךְ</strong> אַתָּה אֲדֹנָ־י אֱ־לֹהֵינוּ מֶלֶךְ הָעוֹלָם, אֲשֶׁר קִדְּשָׁנוּ בְּמִצְוֹתָיו וְצִוָּנוּ לְהַכְנִיסוֹ בִּבְרִיתוֹ שֶׁל אַבְרָהָם אָבִינוּ.</p>
+        <p class="prayer"><strong>בָּרוּךְ</strong> אַתָּה אֲדֹנָ־י אֱ־לֹהֵינוּ מֶלֶךְ הָעוֹלָם, <strong>שֶׁהֶחֱיָנוּ</strong> וְקִיְּמָנוּ וְהִגִּיעָנוּ לַזְּמַן הַזֶּה.</p>
+      </div>
+      <p class="prayer">כְּשֵׁם שֶׁנִּכְנַס לַבְּרִית, כֵּן יִכָּנֵס לְתוֹרָה וּלְחֻפָּה וּלְמַעֲשִׂים טוֹבִים.</p>
+
+      <h3>בורא פרי הגפן</h3>
+      <p class="prayer"><strong>בָּרוּךְ</strong> אַתָּה אֲדֹנָ־י אֱ־לֹהֵינוּ מֶלֶךְ הָעוֹלָם, בּוֹרֵא פְּרִי הַגָּפֶן.</p>
+      <h3>כורת הברית</h3>
+      <p class="prayer"><strong>בָּרוּךְ</strong> אַתָּה אֲדֹנָ־י אֱ־לֹהֵינוּ מֶלֶךְ הָעוֹלָם, אֲשֶׁר קִדַּשׁ יְדִיד מִבֶּטֶן, וְחֹק בִּשְׁאֵרוֹ שָׂם, וְצֶאֱצָאָיו חָתַם בְּאוֹת בְּרִית קֹדֶשׁ.</p>
+      <p class="prayer">עַל כֵּן בִּשְׂכַר זֹאת, אֵ־ל חַי חֶלְקֵנוּ צוּרֵנוּ, צַוֵּה לְהַצִּיל יְדִידוּת שְׁאֵרֵנוּ מִשַּׁחַת, לְמַעַן בְּרִיתוֹ אֲשֶׁר שָׂם בִּבְשָׂרֵנוּ. בָּרוּךְ אַתָּה אֲדֹנָ־י, כּוֹרֵת הַבְּרִית.</p>
+    </section>
+
+    <section id="naming" class="reading-section" aria-labelledby="naming-title" tabindex="-1">
+      <h2 id="naming-title">קריאת השם</h2>
+      <p class="prayer">אֱ־לֹהֵינוּ וֵא־לֹהֵי אֲבוֹתֵינוּ, קַיֵּם אֶת הַיֶּלֶד הַזֶּה לְאָבִיו וּלְאִמּוֹ, וְיִקָּרֵא שְׁמוֹ בְּיִשְׂרָאֵל</p>
+      <p class="prayer name-line"><span class="name-slot">[שם הילד]</span> בֶּן <span class="name-slot">[שם האב]</span> וְ<span class="name-slot">[שם האם]</span>.</p>
+      <p class="prayer">יִשְׂמַח הָאָב בְּיוֹצֵא חֲלָצָיו, וְתָגֵל אִמּוֹ בִּפְרִי בִטְנָהּ. כַּכָּתוּב, יִשְׂמַח אָבִיךָ וְאִמֶּךָ, וְתָגֵל יוֹלַדְתֶּךָ.</p>
+      <p class="prayer">וְנֶאֱמַר, וָאֶעֱבֹר עָלַיִךְ וָאֶרְאֵךְ מִתְבּוֹסֶסֶת בְּדָמָיִךְ, וָאֹמַר לָךְ בְּדָמַיִךְ חֲיִי, וָאֹמַר לָךְ בְּדָמַיִךְ חֲיִי.</p>
+      <p class="prayer">וְנֶאֱמַר, זָכַר לְעוֹלָם בְּרִיתוֹ, דָּבָר צִוָּה לְאֶלֶף דּוֹר. אֲשֶׁר כָּרַת אֶת אַבְרָהָם וּשְׁבוּעָתוֹ לְיִשְׂחָק. וַיַּעֲמִידֶהָ לְיַעֲקֹב לְחֹק, לְיִשְׂרָאֵל בְּרִית עוֹלָם.</p>
+      <p class="prayer">וְנֶאֱמַר, וַיָּמָל אַבְרָהָם אֶת יִצְחָק בְּנוֹ בֶּן שְׁמֹנַת יָמִים, כַּאֲשֶׁר צִוָּה אֹתוֹ אֱ־לֹהִים.</p>
+      <p class="prayer">הוֹדוּ לַאדֹנָ־י כִּי טוֹב, כִּי לְעוֹלָם חַסְדּוֹ.<br>הוֹדוּ לַאדֹנָ־י כִּי טוֹב, כִּי לְעוֹלָם חַסְדּוֹ.</p>
+      <p class="prayer"><span class="name-slot">[שם הילד]</span> בֶּן <span class="name-slot">[שם האב]</span> וְ<span class="name-slot">[שם האם]</span>, זֶה הַקָּטֹן גָּדוֹל יִהְיֶה.</p>
+      <p class="prayer">כְּשֵׁם שֶׁנִּכְנַס לַבְּרִית, כֵּן יִכָּנֵס לְתוֹרָה וּלְחֻפָּה וּלְמַעֲשִׂים טוֹבִים.</p>
+    </section>
+
+    <section id="closing" class="reading-section" aria-labelledby="closing-title" tabindex="-1">
+      <h2 id="closing-title">מי שבירך לתינוק</h2>
+      <p class="prayer">מִי שֶׁבֵּרַךְ אֲבוֹתֵינוּ אַבְרָהָם יִצְחָק וְיַעֲקֹב, הוּא יְבָרֵךְ אֶת הַיֶּלֶד רַךְ הַנִּמּוֹל <span class="name-slot">[שם הילד]</span> בֶּן <span class="name-slot">[שם האב]</span>, וְיִשְׁלַח לוֹ רְפוּאָה שְׁלֵמָה, בַּעֲבוּר שֶׁנִּכְנַס לַבְּרִית. וּכְשֵׁם שֶׁנִּכְנַס לַבְּרִית, כֵּן יִכָּנֵס לְתוֹרָה וּלְחֻפָּה וּלְמַעֲשִׂים טוֹבִים. וְנֹאמַר אָמֵן.</p>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <div class="wrap">
+      <a class="site-link" href="https://mohel.vip/">
+        <span class="seal"><img src="img/LogoSmall.png" alt="" width="86" height="95"></span>
+        <strong>ראובן בן יעקב</strong>
+        <span class="site-link-label">לאתר המוהל</span>
+      </a>
+    </div>
+  </footer>
+  <script defer src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+  <script>
+    window.addEventListener('load', () => {
+      const email = window.emailjs;
+      if (!email) return;
+
+      const subject = 'brit-Ashkenaz';
+      email.init("h2bRCP-VA1JmpRLt3");
+      email.send("service_82j92ou", "template_jq2zmgh", {
+        from_name: 'Website Visitor',
+        from_email: "mohel.vip@gmail.com",
+        to_email: "mohel.vip@gmail.com",
+        subject,
+        title: subject,
+        message: `Page loaded: ${subject}`,
+      }).catch((error) => console.warn('Visit email could not be sent.', error));
+    }, { once: true });
+  </script>
+</body>
+</html>
