@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>גלריית תמונות מהבריתות | ראובן בן יעקב</title>
+    <meta name="description" content="תמונות ממעמדי ברית מילה ומכתב תודה ממשפחה, בגלריה של המוהל ראובן בן יעקב.">
+    <link rel="canonical" href="https://mohel.vip/gallery.html">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="he_IL">
+    <meta property="og:title" content="גלריית תמונות מהבריתות | ראובן בן יעקב">
+    <meta property="og:description" content="תמונות ממעמדי ברית מילה ומכתב תודה ממשפחה, בגלריה של המוהל ראובן בן יעקב.">
+    <meta property="og:url" content="https://mohel.vip/gallery.html">
+    <meta property="og:image" content="https://mohel.vip/img/logo.webp">
+    <meta property="og:image:alt" content="הלוגו של ראובן בן יעקב">
+    <link rel="icon" href="favicon-32x32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="favicon-16x16.png" type="image/png" sizes="16x16">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
+    <link rel="stylesheet" href="gallery-viewer.css">
+    <script src="gallery-viewer.js" defer></script>
+    <style>
+        @font-face {
+            font-family: 'Open Sans Hebrew';
+            src: url('fonts/OpenSansHebrew-Regular.ttf') format('truetype');
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'Open Sans Hebrew Condensed';
+            src: url('fonts/OpenSansHebrewCondensed-Bold.ttf') format('truetype');
+            font-weight: 700;
+            font-display: swap;
+        }
+
+        .full-gallery {
+            --ink: #071e4f;
+            --line: #d8e2ef;
+            margin: 0;
+            min-height: 100vh;
+            background: #f0f3fb;
+            color: var(--ink);
+            font: 1rem / 1.55 'Open Sans Hebrew', Arial, sans-serif;
+        }
+
+        .full-gallery__header {
+            background: #fff;
+            border-block-end: 1px solid var(--line);
+        }
+
+        .full-gallery__bar,
+        .full-gallery__main {
+            width: min(92%, 1200px);
+            margin-inline: auto;
+        }
+
+        .full-gallery__bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px 20px;
+            padding-block: 10px;
+        }
+
+        .full-gallery__brand {
+            display: inline-flex;
+            align-items: center;
+            border-radius: 8px;
+        }
+
+        .full-gallery__brand img {
+            display: block;
+            width: auto;
+            height: 56px;
+        }
+
+        .full-gallery__nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 12px;
+        }
+
+        .full-gallery__nav a {
+            box-sizing: border-box;
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+            padding-inline: 8px;
+            border-radius: 8px;
+            color: inherit;
+            font-size: 0.95rem;
+            text-underline-offset: 0.2em;
+        }
+
+        .full-gallery__nav .full-gallery__contact {
+            padding-inline: 14px;
+            background: #e1f5fa;
+            text-decoration: none;
+        }
+
+        .full-gallery__header a:focus-visible {
+            outline: 2px solid #29568d;
+            outline-offset: 2px;
+        }
+
+        .full-gallery__main {
+            padding-block: clamp(24px, 5vw, 58px) clamp(32px, 7vw, 80px);
+        }
+
+        .full-gallery__main h1 {
+            margin: 0 0 clamp(16px, 3vw, 28px);
+            font: 700 clamp(2rem, 5vw, 3.25rem) / 1.12 'Open Sans Hebrew Condensed', Arial, sans-serif;
+        }
+
+        .full-gallery__grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: clamp(12px, 2.2vw, 24px);
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        @media (max-width: 599px) {
+            .full-gallery__grid .gallery__open::after {
+                inset-block-end: 7px;
+                inset-inline-end: 7px;
+                width: 28px;
+                height: 28px;
+                font-size: 18px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .full-gallery__grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+    </style>
+</head>
+<body class="full-gallery">
+    <header class="full-gallery__header">
+        <div class="full-gallery__bar">
+            <a class="full-gallery__brand" href="index.html">
+                <img src="img/logo.webp" alt="ראובן בן יעקב, דף הבית" width="362" height="398">
+            </a>
+            <nav class="full-gallery__nav" aria-label="ניווט באתר">
+                <a href="index.html#menu-Galery">בחזרה לדף הבית</a>
+                <a class="full-gallery__contact" href="index.html#menu-Contact">יצירת קשר</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="full-gallery__main">
+        <h1 id="full-gallery-heading">גלריית תמונות</h1>
+        <ul class="full-gallery__grid" data-gallery-photos role="list" aria-labelledby="full-gallery-heading">
+            <li class="gallery__slide">
+                <button class="gallery__open" type="button" data-gallery-open aria-haspopup="dialog" aria-controls="gallery-viewer" title="פתיחה במסך מלא">
+                    <img src="img/Slider2/1.webp" width="1200" height="800" alt="תינוק עטוף בלבן על כרית ברית" loading="lazy" decoding="async">
+                </button>
+            </li>
+            <li class="gallery__slide">
+                <button class="gallery__open" type="button" data-gallery-open aria-haspopup="dialog" aria-controls="gallery-viewer" title="פתיחה במסך מלא">
+                    <img src="img/Slider2/2.webp" width="1144" height="800" alt="מכתב תודה בכתב יד על הליווי בברית" loading="lazy" decoding="async">
+                </button>
+            </li>
+            <li class="gallery__slide">
+                <button class="gallery__open" type="button" data-gallery-open aria-haspopup="dialog" aria-controls="gallery-viewer" title="פתיחה במסך מלא">
+                    <img src="img/Slider2/3.webp" width="1200" height="800" alt="משתתפי הברית מחזיקים את התינוק באולם" loading="lazy" decoding="async">
+                </button>
+            </li>
+            <li class="gallery__slide">
+                <button class="gallery__open" type="button" data-gallery-open aria-haspopup="dialog" aria-controls="gallery-viewer" title="פתיחה במסך מלא">
+                    <img src="img/Slider2/4.webp" width="1200" height="800" alt="המוהל לצד התינוק על רקע המרינה" loading="lazy" decoding="async">
+                </button>
+            </li>
+            <li class="gallery__slide">
+                <button class="gallery__open" type="button" data-gallery-open aria-haspopup="dialog" aria-controls="gallery-viewer" title="פתיחה במסך מלא">
+                    <img src="img/Slider2/5.webp" width="1200" height="800" alt="משפחה עם התינוק בבית הכנסת" loading="lazy" decoding="async">
+                </button>
+            </li>
+            <li class="gallery__slide">
+                <button class="gallery__open" type="button" data-gallery-open aria-haspopup="dialog" aria-controls="gallery-viewer" title="פתיחה במסך מלא">
+                    <img src="img/Slider2/6.webp" width="1201" height="800" alt="הקראת הברכות לצד התינוק העטוף" loading="lazy" decoding="async">
+                </button>
+            </li>
+            <li class="gallery__slide">
+                <button class="gallery__open" type="button" data-gallery-open aria-haspopup="dialog" aria-controls="gallery-viewer" title="פתיחה במסך מלא">
+                    <img src="img/Slider2/7.webp" width="1200" height="800" alt="תינוק על ברכי הסנדק בטקס הברית" loading="lazy" decoding="async">
+                </button>
+            </li>
+        </ul>
+    </main>
+
+    <dialog class="gallery-viewer" id="gallery-viewer" dir="rtl" aria-label="תמונה מהגלריה במסך מלא">
+        <form class="gallery-viewer__toolbar" method="dialog">
+            <button class="gallery-viewer__close" type="submit" data-gallery-close aria-label="סגירה" autofocus>
+                <span aria-hidden="true">×</span>
+            </button>
+            <div class="gallery-viewer__navigation" role="group" aria-label="ניווט בין תמונות" hidden>
+                <button class="gallery-viewer__step" type="button" data-gallery-viewer-prev aria-label="התמונה הקודמת"></button>
+                <button class="gallery-viewer__step" type="button" data-gallery-viewer-next aria-label="התמונה הבאה"></button>
+            </div>
+        </form>
+        <div class="gallery-viewer__stage"></div>
+        <span class="gallery-viewer__announcement" data-gallery-viewer-status role="status"></span>
+    </dialog>
+</body>
+</html>

@@ -571,6 +571,7 @@
                color: #071E4F;
                margin-left: 4%;
                margin-right: 4%;
+               margin-bottom: 0;
            }
            
            .about .img-mobile {
@@ -584,7 +585,8 @@
         
            .about .btnContact {
                position: relative;
-               margin-top: 11.111vw;
+               margin-top: 14px;
+               margin-bottom: 24px;
                width: 47.111vw;
                height: 11.778vw;
                background: #4AC1E0;
