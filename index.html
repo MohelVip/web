@@ -7,6 +7,185 @@
     <link rel="preload" as="image" href="img/header.webp" media="screen and (max-width: 1199.98px)" fetchpriority="high">
     <link rel="stylesheet" media="screen and (min-width: 1200px)" href="desktop.css">
     <link rel="stylesheet" media="screen and (max-width: 1199.98px)" href="mobile.css">
+    <style>
+        .carousel {
+            width: min(92%, 1220px);
+            margin-inline: auto;
+            padding-block: clamp(28px, 5vw, 66px) 24px;
+            color: #071e4f;
+        }
+
+        .carousel__header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px 24px;
+            margin-block-end: 16px;
+        }
+
+        .carousel__heading {
+            margin: 0;
+            font: 700 clamp(1.85rem, 4vw, 2.75rem) / 1.12 'Open Sans Hebrew Condensed', sans-serif;
+        }
+
+        .carousel__controls:not([hidden]) {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .carousel__button {
+            display: grid;
+            place-items: center;
+            width: 44px;
+            height: 44px;
+            padding: 0;
+            border: 1px solid #b7c9e3;
+            border-radius: 50%;
+            background: #fff;
+            color: #071e4f;
+            cursor: pointer;
+        }
+
+        .carousel__button:hover {
+            background: #dceafd;
+        }
+
+        .carousel__button:focus-visible,
+        .carousel__track:focus-visible {
+            outline: 2px solid #29568d;
+            outline-offset: 2px;
+        }
+
+        .carousel__button::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            border-top: 2px solid currentColor;
+            border-right: 2px solid currentColor;
+            transform: translateX(-2px) rotate(45deg);
+        }
+
+        .carousel__button[data-carousel-next]::before {
+            transform: translateX(2px) rotate(225deg);
+        }
+
+        .carousel__announcement {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            margin: -1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
+        }
+
+        .carousel__track {
+            --carousel-visible: 1;
+            --carousel-gap: 14px;
+            display: grid;
+            grid-auto-flow: column;
+            grid-auto-columns: calc((100% - (var(--carousel-visible) - 1) * var(--carousel-gap)) / var(--carousel-visible));
+            align-items: start;
+            gap: var(--carousel-gap);
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            overflow-x: auto;
+            overflow-y: hidden;
+            overscroll-behavior-inline: contain;
+            scrollbar-width: none;
+            scroll-snap-type: x mandatory;
+        }
+
+        .carousel__track::-webkit-scrollbar {
+            display: none;
+        }
+
+        .carousel__slide {
+            box-sizing: border-box;
+            min-width: 0;
+            scroll-snap-align: start;
+            scroll-snap-stop: always;
+        }
+
+        .reviews__slide {
+            padding: clamp(16px, 2.2vw, 24px);
+            border: 1px solid #d8e2ef;
+            border-radius: 16px;
+            background: #fff;
+            overflow-wrap: anywhere;
+        }
+
+        .gallery {
+            background: #f5f5f5;
+        }
+
+        .gallery__slide {
+            aspect-ratio: 3 / 2;
+            overflow: hidden;
+            border: 1px solid #dae2ec;
+            border-radius: 16px;
+            background: #ebf0f7;
+        }
+
+        .gallery__slide img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .reviews__figure,
+        .reviews__quote,
+        .reviews__quote p {
+            margin: 0;
+        }
+
+        .reviews__stars {
+            display: block;
+            width: 110px;
+            height: auto;
+            margin-block-end: 12px;
+        }
+
+        .reviews__quote {
+            color: #071e4f;
+            font: 400 1rem / 1.7 'Open Sans Hebrew', sans-serif;
+        }
+
+        .reviews__byline {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 4px 12px;
+            margin-block-start: 14px;
+            padding-block-start: 12px;
+            border-block-start: 1px solid #e1e8f1;
+            font: 400 0.9375rem / 1.4 'Open Sans Hebrew', sans-serif;
+        }
+
+        .reviews__byline time {
+            color: #4b607d;
+            font-size: 0.8125rem;
+        }
+
+        @media (min-width: 700px) {
+            .carousel__track {
+                --carousel-visible: 2;
+                --carousel-gap: 18px;
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .carousel__track {
+                --carousel-visible: 3;
+            }
+        }
+    </style>
     
     <link rel="icon" href="img/LogoSmall.png" type="image/png">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -426,170 +605,126 @@
 
         <img class="group5-img1-mobile" src="img/group5-img1.webp" alt="מוהל ברעננה" loading="lazy" style="aspect-ratio: auto 1843 / 1371;">
 
-        <div class="group4">
-            <a name="menu-Hamlatsot"></a>
-            <div class="group4_container">
-                <h2 class="h2">?מה מספרים עלי</h2>
-                <div class="slider-container">
-                    <img class="prevBtn" id="prevBtn" src="img/slider4RowL.svg" alt="scrollLeft">
-                    <div class="slider" id="slider">
-                        <div class="slider-frame">
-                            <div class="slider-frame-mobile">
-                                
-                                    ברצוני להודות בשמי ובשם אשתי למוהל ראובן בין יעקב שזכיתי שהוא ימול גם את בני דניאל לפני שנה וחצי וביום שישי האחרון את בני ליאור אדיבות אכפתיות שקט הנפשי שהוא הרגיע את אשתי לפני ואותי פשוט מקצוען אמיתי ובגלל שהברית היתה ביום שישי הוא הגיע לבדוק את ילדי
-                                    במוצאי שבת נשאר לעשות איתנו מקלחת באמת שלא נתקלתי במוהל כמותו
-                                    <br>
-                                    <br>
-                                
-                                <div class="line"></div>
-                                <br>
-                                <div class="slider-frame-footer">
-                                    <img class="slider-frame-footer-img" src="img/stars.svg" alt="מוהל המלצות">
-                                    <div class="slider-frame-footer-name"><b>שי גרנות</b> 27/06/2022</div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="slider-frame">
-                            <div class="slider-frame-mobile">
-                                
-                                    רוצה להודות למוהל ראובן בן יעקוב על הברית שעשה במשפחה שלנו לאביאור הקטן. רוצה להודות על היחס, המקצועיות, על הטיפול שאחרי הברית. ממליצה עליו בחום. ברוך ה' שפגשנו מוהל כזה מקסים. שעדיין שומר על קשר ומתעניין בשלום הילד
-                                    <br>
-                                    <br>
-                                
-                                <div class="line"></div>
-                                <br>
-                                <div class="slider-frame-footer">
-                                    <img class="slider-frame-footer-img" src="img/stars.svg" alt="מוהל עם המלצות">
-                                    <div class="slider-frame-footer-name"><b>אליזבט בורבנקו</b> 13/09/2021</div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="slider-frame">
-                            <div class="slider-frame-mobile">
-
-                                    מחפשים מוהל מקצועי ואמפתי? הגעתם למקום הנכון! אני בדרך כלל לא כותב ביקורות, אבל הפעם הרגשתי חובה. עבדתי בירושלים עם מפונים מהדרום, ובמזל טוב נולד בן לאחת המשפחות. לאחר המלצות הזמנתי את ראובן, וכבר מהשיחה הראשונה ההורים נרגעו. הוא פגש אותם לפני הברית והסביר הכול בסבלנות ובאדיבות. ביום הברית, שחל בשבת, הגיע ברגל מרחוק וביצע את הברית במהירות ובמקצועיות מרשימה – התינוק היה רגוע והכול עבר בשלום. ההורים הודו לי מאוד, וראובן אף חזר אחרי שבת לוודא שהכול בסדר ונתן יחס חם ומיוחד. מוהל מדהים! – תודה ראובן
-                                    <br>
-                                    <br>
-                                
-                                <div class="line"></div>
-                                <br>
-                                <div class="slider-frame-footer">
-                                    <img class="slider-frame-footer-img" src="img/stars.svg" alt="מוהל מומחה">
-                                    <div class="slider-frame-footer-name"><b>יהודה ארנסון</b> 28/03/2024</div>
-                                </div>
-                            </div>
-                        </div>
-
-
-                        <div class="slider-frame">
-                            <div class="slider-frame-mobile">
-                                
-                                    הגענו למוהל ראובן בן יעקב דרך המלצות וכמובן שביררנו איפה שרק אפשר ורק דברים טובים קיבלנו עליו. הברית היה מרשים מאד מבחינת המקצועיות והמהירות, הוא גם מרגיע מאד והחשוב מכל תוצאה מעולה. ממליץ בחום
-                                    <br>
-                                    <br>
-                                
-                                <div class="line"></div>
-                                <br>
-                                <div class="slider-frame-footer">
-                                    <img class="slider-frame-footer-img" src="img/stars.svg" alt="מוהל מומחה">
-                                    <div class="slider-frame-footer-name"><b>אלירן מזרחי</b> 08/02/2023</div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="slider-frame">
-                            <div class="slider-frame-mobile">
-                                
-                                    חיפשנו מוהל רפואי טוב עם המלצות, ובה' הגענו למקום הנכון הרב ראובן מוהל נהדר הכל עבר הרבה יותר מהר ממה שציפינו ממש כמה שניות יום לאחר מכן הוא הגיע אלינו, קילח את התינוק, הוריד את התחבושת תוך שניה בלי טיפת דם. ממליצה עליו בחום
-                                    <br>
-                                    <br>
-                                
-                                <div class="line"></div>
-                                <br>
-                                <div class="slider-frame-footer">
-                                    <img class="slider-frame-footer-img" src="img/stars.svg" alt="מוהל מוסמך">
-                                    <div class="slider-frame-footer-name"><b>אלינור דדון</b> 08/11/2021</div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="slider-frame">
-                            <div class="slider-frame-mobile">
-                                
-                                    המוהל היקר ראובן בן יעקב, נעים הליכות ואיש מקסים , השם שלך הולך לפניך. תודה רבה על העבודה והיחס המעולה, ממליצים לכולם, אין דברים כאלו, הכל רגוע ומקצוע מקווים לראותך בברית הבא בעזרת השם
-                                    <br>
-                                    <br>
-                                
-                                <div class="line"></div>
-                                <br>
-                                <div class="slider-frame-footer">
-                                    <img class="slider-frame-footer-img" src="img/stars.svg" alt="מוהל מוסמך">
-                                    <div class="slider-frame-footer-name"><b>ליאור חנן</b> 07/10/2021</div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="slider-frame">
-                            <div class="slider-frame-mobile">
-                                
-                                    תודה רבה למוהל ראובן בן יעקב שעשה ברית לדוד הקטן שלנו בערב יום כיפור, הכל היה בצורה הכי טובה הוא הגיע אלינו להוריד את התחבושת שעתיים אחרי צאת החג, הילד היה רגוע לחלוטין בלי טיפת דם. ממליצה בחום
-                                    <br>
-                                    <br>
-                                
-                                <div class="line"></div>
-                                <br>
-                                <div class="slider-frame-footer">
-                                    <img class="slider-frame-footer-img" src="img/stars.svg" alt="מוהל לברית מילה">
-                                    <div class="slider-frame-footer-name"><b>צביה פרידמן</b> 29/09/2021</div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="slider-frame">
-                            <div class="slider-frame-mobile">
-                                
-                                    הרב איש מקסים, ומקצוען אמיתי. הילד לא הרגיש כאב, הכל התנהל ברוגע ובאווירה טובה. מומלץ בחום
-                                    <br>
-                                    <br>
-                                
-                                <div class="line"></div>
-                                <br>
-                                <div class="slider-frame-footer">
-                                    <img class="slider-frame-footer-img" src="img/stars.svg" alt="מוהלים מומלצים">
-                                    <div class="slider-frame-footer-name"><b>שמעון פרני</b> 05/07/2021</div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="slider-frame">
-                            <div class="slider-frame-mobile">
-                                
-                                    הילד בקושי בכה. מומלץ בחום הרב המוהל מקצועי ברמות הגבוהות ביותר
-                                    <br>
-                                    <br>
-                                
-                                <div class="line"></div>
-                                <br>
-                                <div class="slider-frame-footer">
-                                    <img class="slider-frame-footer-img" src="img/stars.svg" alt="מוהל מומלץ">
-                                    <div class="slider-frame-footer-name"><b>עומר לוי</b> 07/01/2021</div>
-                                </div>
-                            </div>
-                        </div>
+        <section class="group4" id="menu-Hamlatsot" aria-labelledby="reviews-heading">
+            <div class="carousel" data-carousel="reviews" dir="rtl">
+                <header class="carousel__header">
+                    <h2 class="carousel__heading" id="reviews-heading">מה מספרים עליי?</h2>
+                    <div class="carousel__controls" role="group" aria-label="ניווט בין המלצות" hidden>
+                        <button class="carousel__button" type="button" data-carousel-prev aria-label="ההמלצה הקודמת" aria-controls="review-track"></button>
+                        <button class="carousel__button" type="button" data-carousel-next aria-label="ההמלצה הבאה" aria-controls="review-track"></button>
                     </div>
-                    <img class="nextBtn" id="nextBtn" src="img/slider4RowR.svg" alt="scrollR">
-                </div>
-            </div>
-            <div class="points-container">
-                <div class="point"></div>
-                <div class="point"></div>
-                <div class="point"></div>
-                <div class="point"></div>
-                <div class="point"></div>
-                <div class="point"></div>
-                <div class="point"></div>
-                <div class="point"></div>
+                </header>
+                <span class="carousel__announcement" data-carousel-announcement role="status"></span>
+                <ul class="carousel__track" id="review-track" data-carousel-track role="list" aria-label="המלצות" tabindex="0">
+                    <li class="carousel__slide reviews__slide">
+                        <figure class="reviews__figure">
+                            <img class="reviews__stars" src="img/stars.svg" width="127" height="19" alt="5 מתוך 5" loading="lazy">
+                            <blockquote class="reviews__quote">
+                                <p>ברצוני להודות בשמי ובשם אשתי למוהל ראובן בין יעקב שזכיתי שהוא ימול גם את בני דניאל לפני שנה וחצי וביום שישי האחרון את בני ליאור אדיבות אכפתיות שקט הנפשי שהוא הרגיע את אשתי לפני ואותי פשוט מקצוען אמיתי ובגלל שהברית היתה ביום שישי הוא הגיע לבדוק את ילדי במוצאי שבת נשאר לעשות איתנו מקלחת באמת שלא נתקלתי במוהל כמותו</p>
+                            </blockquote>
+                            <figcaption class="reviews__byline">
+                                <strong>שי גרנות</strong>
+                                <time datetime="2022-06-27" dir="ltr">27/06/2022</time>
+                            </figcaption>
+                        </figure>
+                    </li>
+                    <li class="carousel__slide reviews__slide">
+                        <figure class="reviews__figure">
+                            <img class="reviews__stars" src="img/stars.svg" width="127" height="19" alt="5 מתוך 5" loading="lazy">
+                            <blockquote class="reviews__quote">
+                                <p>רוצה להודות למוהל ראובן בן יעקוב על הברית שעשה במשפחה שלנו לאביאור הקטן. רוצה להודות על היחס, המקצועיות, על הטיפול שאחרי הברית. ממליצה עליו בחום. ברוך ה' שפגשנו מוהל כזה מקסים. שעדיין שומר על קשר ומתעניין בשלום הילד</p>
+                            </blockquote>
+                            <figcaption class="reviews__byline">
+                                <strong>אליזבט בורבנקו</strong>
+                                <time datetime="2021-09-13" dir="ltr">13/09/2021</time>
+                            </figcaption>
+                        </figure>
+                    </li>
+                    <li class="carousel__slide reviews__slide">
+                        <figure class="reviews__figure">
+                            <img class="reviews__stars" src="img/stars.svg" width="127" height="19" alt="5 מתוך 5" loading="lazy">
+                            <blockquote class="reviews__quote">
+                                <p>מחפשים מוהל מקצועי ואמפתי? הגעתם למקום הנכון! אני בדרך כלל לא כותב ביקורות, אבל הפעם הרגשתי חובה. עבדתי בירושלים עם מפונים מהדרום, ובמזל טוב נולד בן לאחת המשפחות. לאחר המלצות הזמנתי את ראובן, וכבר מהשיחה הראשונה ההורים נרגעו. הוא פגש אותם לפני הברית והסביר הכול בסבלנות ובאדיבות. ביום הברית, שחל בשבת, הגיע ברגל מרחוק וביצע את הברית במהירות ובמקצועיות מרשימה – התינוק היה רגוע והכול עבר בשלום. ההורים הודו לי מאוד, וראובן אף חזר אחרי שבת לוודא שהכול בסדר ונתן יחס חם ומיוחד. מוהל מדהים! – תודה ראובן</p>
+                            </blockquote>
+                            <figcaption class="reviews__byline">
+                                <strong>יהודה ארנסון</strong>
+                                <time datetime="2024-03-28" dir="ltr">28/03/2024</time>
+                            </figcaption>
+                        </figure>
+                    </li>
+                    <li class="carousel__slide reviews__slide">
+                        <figure class="reviews__figure">
+                            <img class="reviews__stars" src="img/stars.svg" width="127" height="19" alt="5 מתוך 5" loading="lazy">
+                            <blockquote class="reviews__quote">
+                                <p>הגענו למוהל ראובן בן יעקב דרך המלצות וכמובן שביררנו איפה שרק אפשר ורק דברים טובים קיבלנו עליו. הברית היה מרשים מאד מבחינת המקצועיות והמהירות, הוא גם מרגיע מאד והחשוב מכל תוצאה מעולה. ממליץ בחום</p>
+                            </blockquote>
+                            <figcaption class="reviews__byline">
+                                <strong>אלירן מזרחי</strong>
+                                <time datetime="2023-02-08" dir="ltr">08/02/2023</time>
+                            </figcaption>
+                        </figure>
+                    </li>
+                    <li class="carousel__slide reviews__slide">
+                        <figure class="reviews__figure">
+                            <img class="reviews__stars" src="img/stars.svg" width="127" height="19" alt="5 מתוך 5" loading="lazy">
+                            <blockquote class="reviews__quote">
+                                <p>חיפשנו מוהל רפואי טוב עם המלצות, ובה' הגענו למקום הנכון הרב ראובן מוהל נהדר הכל עבר הרבה יותר מהר ממה שציפינו ממש כמה שניות יום לאחר מכן הוא הגיע אלינו, קילח את התינוק, הוריד את התחבושת תוך שניה בלי טיפת דם. ממליצה עליו בחום</p>
+                            </blockquote>
+                            <figcaption class="reviews__byline">
+                                <strong>אלינור דדון</strong>
+                                <time datetime="2021-11-08" dir="ltr">08/11/2021</time>
+                            </figcaption>
+                        </figure>
+                    </li>
+                    <li class="carousel__slide reviews__slide">
+                        <figure class="reviews__figure">
+                            <img class="reviews__stars" src="img/stars.svg" width="127" height="19" alt="5 מתוך 5" loading="lazy">
+                            <blockquote class="reviews__quote">
+                                <p>המוהל היקר ראובן בן יעקב, נעים הליכות ואיש מקסים , השם שלך הולך לפניך. תודה רבה על העבודה והיחס המעולה, ממליצים לכולם, אין דברים כאלו, הכל רגוע ומקצוע מקווים לראותך בברית הבא בעזרת השם</p>
+                            </blockquote>
+                            <figcaption class="reviews__byline">
+                                <strong>ליאור חנן</strong>
+                                <time datetime="2021-10-07" dir="ltr">07/10/2021</time>
+                            </figcaption>
+                        </figure>
+                    </li>
+                    <li class="carousel__slide reviews__slide">
+                        <figure class="reviews__figure">
+                            <img class="reviews__stars" src="img/stars.svg" width="127" height="19" alt="5 מתוך 5" loading="lazy">
+                            <blockquote class="reviews__quote">
+                                <p>תודה רבה למוהל ראובן בן יעקב שעשה ברית לדוד הקטן שלנו בערב יום כיפור, הכל היה בצורה הכי טובה הוא הגיע אלינו להוריד את התחבושת שעתיים אחרי צאת החג, הילד היה רגוע לחלוטין בלי טיפת דם. ממליצה בחום</p>
+                            </blockquote>
+                            <figcaption class="reviews__byline">
+                                <strong>צביה פרידמן</strong>
+                                <time datetime="2021-09-29" dir="ltr">29/09/2021</time>
+                            </figcaption>
+                        </figure>
+                    </li>
+                    <li class="carousel__slide reviews__slide">
+                        <figure class="reviews__figure">
+                            <img class="reviews__stars" src="img/stars.svg" width="127" height="19" alt="5 מתוך 5" loading="lazy">
+                            <blockquote class="reviews__quote">
+                                <p>הרב איש מקסים, ומקצוען אמיתי. הילד לא הרגיש כאב, הכל התנהל ברוגע ובאווירה טובה. מומלץ בחום</p>
+                            </blockquote>
+                            <figcaption class="reviews__byline">
+                                <strong>שמעון פרני</strong>
+                                <time datetime="2021-07-05" dir="ltr">05/07/2021</time>
+                            </figcaption>
+                        </figure>
+                    </li>
+                    <li class="carousel__slide reviews__slide">
+                        <figure class="reviews__figure">
+                            <img class="reviews__stars" src="img/stars.svg" width="127" height="19" alt="5 מתוך 5" loading="lazy">
+                            <blockquote class="reviews__quote">
+                                <p>הילד בקושי בכה. מומלץ בחום הרב המוהל מקצועי ברמות הגבוהות ביותר</p>
+                            </blockquote>
+                            <figcaption class="reviews__byline">
+                                <strong>עומר לוי</strong>
+                                <time datetime="2021-01-07" dir="ltr">07/01/2021</time>
+                            </figcaption>
+                        </figure>
+                    </li>
+                </ul>
             </div>
 
             <div class="group4-raiting">
@@ -627,7 +762,7 @@
                 </div>
             </div>
             <button class="btnAboutMe" type="button" onclick="window.open('https://easy.co.il/page/10086310', '_blank')">עוד חוות דעת באתר דפי זהב</button>
-        </div>
+        </section>
 
         <div class="group5">
             <a name="menu-Sheelot"></a>
@@ -877,57 +1012,41 @@
             <img class=" img-desktop" src="img/about.webp" alt="מוהל ראובן בן יעקב" loading="lazy" style="aspect-ratio: auto 2887 / 2440;">
         </div>
 
-        <div class="slide2-container">
-            <a name="menu-Galery"></a>
-           
-
-            <div class="prevBtn2" id="prevBtn2"></div>
-
-            <div class="slider2" id="slider2">
-                <div class="slider-frame2">
-                    <img src="img/Slider2/1.webp" alt="מוהל בירושלים">
-                </div>
-
-                <div class="slider-frame2">
-                    <img src="img/Slider2/2.webp" alt="מוהל לברית">
-                </div>
-                <div class="slider-frame2">
-                    <img src="img/Slider2/3.webp" alt="מקום לברית">
-                </div>
-
-                <div class="slider-frame2">
-                    <img src="img/Slider2/4.webp" alt="מוהל רופא">
-                </div>
-
-                <div class="slider-frame2">
-                    <img src="img/Slider2/5.webp" alt="מוהל בירושלים">
-                </div>
-
-                <div class="slider-frame2">
-                    <img src="img/Slider2/6.webp" alt="מוהל בשדרות">
-                </div>
-                <div class="slider-frame2">
-                    <img src="img/Slider2/7.webp" alt="מוהל רופא מומלץ">
-                </div>
-
-                <div class="slider-frame2">
-                    <img src="img/Slider2/8.webp" alt="מוהל רב">
-                </div>
+        <section class="gallery" id="menu-Galery" aria-labelledby="gallery-heading">
+            <div class="carousel" data-carousel="gallery" dir="rtl">
+                <header class="carousel__header">
+                    <h2 class="carousel__heading" id="gallery-heading">גלריית תמונות</h2>
+                    <div class="carousel__controls" role="group" aria-label="ניווט בין תמונות" hidden>
+                        <button class="carousel__button" type="button" data-carousel-prev aria-label="התמונה הקודמת" aria-controls="gallery-track"></button>
+                        <button class="carousel__button" type="button" data-carousel-next aria-label="התמונה הבאה" aria-controls="gallery-track"></button>
+                    </div>
+                </header>
+                <span class="carousel__announcement" data-carousel-announcement role="status"></span>
+                <ul class="carousel__track" id="gallery-track" data-carousel-track role="list" aria-label="תמונות מהבריתות" tabindex="0">
+                    <li class="carousel__slide gallery__slide">
+                        <img src="img/Slider2/1.webp" width="1200" height="800" alt="תינוק עטוף בלבן על כרית ברית" loading="lazy" decoding="async">
+                    </li>
+                    <li class="carousel__slide gallery__slide">
+                        <img src="img/Slider2/2.webp" width="1144" height="800" alt="מכתב תודה בכתב יד על הליווי בברית" loading="lazy" decoding="async">
+                    </li>
+                    <li class="carousel__slide gallery__slide">
+                        <img src="img/Slider2/3.webp" width="1200" height="800" alt="משתתפי הברית מחזיקים את התינוק באולם" loading="lazy" decoding="async">
+                    </li>
+                    <li class="carousel__slide gallery__slide">
+                        <img src="img/Slider2/4.webp" width="1200" height="800" alt="המוהל לצד התינוק על רקע המרינה" loading="lazy" decoding="async">
+                    </li>
+                    <li class="carousel__slide gallery__slide">
+                        <img src="img/Slider2/5.webp" width="1200" height="800" alt="משפחה עם התינוק בבית הכנסת" loading="lazy" decoding="async">
+                    </li>
+                    <li class="carousel__slide gallery__slide">
+                        <img src="img/Slider2/6.webp" width="1201" height="800" alt="הקראת הברכות לצד התינוק העטוף" loading="lazy" decoding="async">
+                    </li>
+                    <li class="carousel__slide gallery__slide">
+                        <img src="img/Slider2/7.webp" width="1200" height="800" alt="תינוק על ברכי הסנדק בטקס הברית" loading="lazy" decoding="async">
+                    </li>
+                </ul>
             </div>
-         
-
-            <div class="nextBtn2" id="nextBtn2"></div>
-        </div>
-        <div class="points-container">
-            <div class="point2"></div>
-            <div class="point2"></div>
-            <div class="point2"></div>
-            <div class="point2"></div>
-            <div class="point2"></div>
-            <div class="point2"></div>
-            <div class="point2"></div>
-            <div class="point2"></div>
-        </div>
+        </section>
 
         <div class="group-tsiuyd">
             <div class="top">
@@ -1006,10 +1125,136 @@
             <img class="imgTel" onclick="makePhoneCall()" src="img/footerTel.webp" alt="phone">
         </div>
     </div>
+<script>
+    document.querySelectorAll('[data-carousel]').forEach(carousel => {
+        const track = carousel.querySelector('[data-carousel-track]');
+        const cards = Array.from(track.children);
+        const controls = carousel.querySelector('.carousel__controls');
+        const previous = carousel.querySelector('[data-carousel-prev]');
+        const next = carousel.querySelector('[data-carousel-next]');
+        const announcement = carousel.querySelector('[data-carousel-announcement]');
+        const fitHeight = carousel.dataset.carousel === 'reviews';
+        const describeSlide = fitHeight
+            ? card => 'המלצה מאת ' + card.querySelector('.reviews__byline strong').textContent
+            : card => card.querySelector('img').alt;
+        const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+        let frame = 0;
+        let edgeTouch = null;
+
+        function getPosition() {
+            const start = cards[0].getBoundingClientRect();
+            const step = cards[1] ? start.right - cards[1].getBoundingClientRect().right : 0;
+            const visible = Math.min(cards.length, Number(getComputedStyle(track).getPropertyValue('--carousel-visible')));
+            const last = cards.length - visible;
+            const progress = step > 0 ? Math.min(last, Math.max(0, (start.right - track.getBoundingClientRect().right) / step)) : 0;
+            return { step, visible, last, progress, current: Math.round(progress) };
+        }
+
+        function update() {
+            frame = 0;
+            const { visible, last, progress, current } = getPosition();
+            controls.hidden = last === 0;
+            const message = describeSlide(cards[current]);
+            if (announcement.textContent !== message) announcement.textContent = message;
+            if (!fitHeight) return;
+
+            // Between snap points, allow every partly visible card to fit.
+            const start = Math.floor(progress + 0.01);
+            const end = Math.min(cards.length, Math.ceil(progress - 0.01) + visible);
+            const height = Math.ceil(Math.max(...cards.slice(start, end).map(card => card.getBoundingClientRect().height)));
+            const size = height + 'px';
+            if (track.style.height !== size) track.style.height = size;
+        }
+
+        function scheduleUpdate() {
+            if (!frame) frame = requestAnimationFrame(update);
+        }
+
+        function move(action, animate = true) {
+            const { step, last, current } = getPosition();
+            const requested = action(current, last);
+            const positions = last + 1;
+            const target = (requested + positions) % positions;
+            const smooth = animate && requested === target && !reducedMotion.matches;
+            track.scrollTo({ left: -target * step, behavior: smooth ? 'smooth' : 'auto' });
+        }
+
+        function rememberEdgeTouch(event) {
+            edgeTouch = null;
+            if (event.touches.length !== 1) return;
+
+            const { last, progress } = getPosition();
+            if (last === 0) return;
+            const touch = event.touches[0];
+            if (progress < 0.02 || progress > last - 0.02) {
+                edgeTouch = { x: touch.clientX, y: touch.clientY, id: touch.identifier, atStart: progress < 0.02, last, intercepted: false };
+            }
+        }
+
+        function outwardDistance(touch, start) {
+            const distance = (touch.clientX - start.x) * (start.atStart ? -1 : 1);
+            return distance > 1.5 * Math.abs(touch.clientY - start.y) ? distance : 0;
+        }
+
+        function preventOutwardPan(event) {
+            const touch = event.touches[0];
+            if (!edgeTouch || event.touches.length !== 1 || touch.identifier !== edgeTouch.id) return;
+            if (event.cancelable && (edgeTouch.intercepted || outwardDistance(touch, edgeTouch) >= 8)) {
+                // Prevent inertia only for a horizontal gesture beyond a true endpoint.
+                event.preventDefault();
+                edgeTouch.intercepted = true;
+            }
+        }
+
+        function wrapEdgeTouch(event) {
+            const start = edgeTouch;
+            edgeTouch = null;
+            if (!start?.intercepted || event.touches.length !== 0) return;
+
+            const touch = Array.from(event.changedTouches).find(item => item.identifier === start.id);
+            if (!touch || outwardDistance(touch, start) < 45) return;
+
+            const { last, progress } = getPosition();
+            if (last !== start.last) return;
+            if (start.atStart && progress < 0.02) {
+                move((current, lastPosition) => lastPosition, false);
+            } else if (!start.atStart && progress > last - 0.02) {
+                move(() => 0, false);
+            }
+        }
+
+        if (!cards.length) return;
+        previous.addEventListener('click', () => move(current => current - 1));
+        next.addEventListener('click', () => move(current => current + 1));
+        track.addEventListener('scroll', scheduleUpdate, { passive: true });
+        track.addEventListener('touchstart', rememberEdgeTouch, { passive: true });
+        track.addEventListener('touchmove', preventOutwardPan, { passive: false });
+        track.addEventListener('touchend', wrapEdgeTouch, { passive: true });
+        track.addEventListener('touchcancel', () => { edgeTouch = null; }, { passive: true });
+        track.addEventListener('keydown', event => {
+            const actions = {
+                ArrowLeft: current => current + 1,
+                ArrowRight: current => current - 1,
+                Home: () => 0,
+                End: (current, last) => last
+            };
+            if (!Object.hasOwn(actions, event.key) || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+            event.preventDefault();
+            move(actions[event.key], event.key.startsWith('Arrow'));
+        });
+        if (fitHeight && 'ResizeObserver' in window) {
+            const observer = new ResizeObserver(scheduleUpdate);
+            cards.forEach(card => observer.observe(card));
+        }
+        window.addEventListener('resize', scheduleUpdate, { passive: true });
+        update();
+    });
+</script>
+
 </body>
 
 <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
-  
+
 
 <script>
 
@@ -1018,151 +1263,7 @@
     })();
 
 
-    // Function to update the button status based on the current index
-    function updateButtonStatus(slider, prevBtn, nextBtn, points) {
-      let currentIndex = sliderindex(slider);
-      const isFirstIndex = currentIndex === 0;
-      const isLastIndex = currentIndex === slider.childElementCount - 1;
-
-      prevBtn.disabled = isFirstIndex;
-      
-      if (isFirstIndex) { 
-        prevBtn.classList.add("disabled");
-      } else {
-        prevBtn.classList.remove("disabled");
-      }
-
-      nextBtn.disabled = isLastIndex;
-      if (isLastIndex) { 
-        nextBtn.classList.add("disabled");
-      } else {
-        nextBtn.classList.remove("disabled");
-      }
-      updatePoints(slider, points);
-    }
-
-    // Function to scroll to the previous slide
-    function scrollToPreviousSlide(slider, prevBtn, nextBtn, points, slideWidth) {
-        currentIndex = sliderindex(slider);
-        if (currentIndex > 0) {
-            sliderOffsetW = slider.offsetWidth;
-            if (window.matchMedia('(min-width: 1200px)').matches) {
-                sliderOffsetW = sliderOffsetW / 3;
-            }
-
-            slider.scrollBy({
-                                left: -sliderOffsetW,
-                                behavior: 'smooth'
-                            });
-            updateButtonStatus(slider, prevBtn, nextBtn, points);
-        }
-        
-    }
-
-    // Function to scroll to the next slide
-    function scrollToNextSlide(slider, prevBtn, nextBtn, points, slideWidth) {
-        if (sliderindex(slider) < slider.childElementCount - 1 ) {
-            sliderOffsetW = slider.offsetWidth;
-            if (window.matchMedia('(min-width: 1200px)').matches) {
-                sliderOffsetW = sliderOffsetW / 3;
-            }
-
-            slider.scrollBy({
-                                left: sliderOffsetW,
-                                behavior: 'smooth'
-                            });
-                    updateButtonStatus(slider, prevBtn, nextBtn, points);
-        }
-        
-    }
-   
-    // Function to handle touch start event
-    function handleTouchStart(event) {
-      touchStartX = event.touches[0].clientX;
-    }
-
-    // Function to handle touch end event
-    function handleTouchEnd(event, slider, prevBtn, nextBtn, points, slideWidth) {
-      const touchEndX = event.changedTouches[0].clientX;
-      const touchDistance = touchEndX - touchStartX;
-      currentIndex = sliderindex(slider);
-      if (touchDistance > 0 && touchDistance > 10) {
-        scrollToPreviousSlide(slider, prevBtn, nextBtn, points, slideWidth);
-      } else if (touchDistance < 0 && Math.abs(touchDistance) > 10) {
-        scrollToNextSlide(slider, prevBtn, nextBtn, points, slideWidth);
-      }
-    }
-
-    function sliderindex(slider){
-        const scrollPosition = slider.scrollLeft;
-        const galleryWidth = slider.scrollWidth - slider.offsetWidth;
-        const pointIndex = Math.round((scrollPosition / galleryWidth) * (slider.childElementCount - 1));
-        return pointIndex;
-    }
-
-    function updatePoints(slider, points){
-        // Calculate the active point index based on the scroll position
-        pointIndex = sliderindex(slider);
-        points.forEach((point) => {
-            point.classList.remove('active');
-        });
-
-        points[pointIndex].classList.add('active');
-    };
-
-    // Slider 1
-    const slider1 = document.getElementById('slider');
-    const prevBtn1 = document.getElementById('prevBtn');
-    const nextBtn1 = document.getElementById('nextBtn');
-    const slideWidth1 = slider1.querySelector('.slider-frame-mobile').offsetWidth;
-    var currentIndex1 = {"currentIndex": 0};
-    const points1 = document.querySelectorAll('.point');
-
-   // Slider 2
-    const slider2 = document.getElementById('slider2');
-    const prevBtn2 = document.getElementById('prevBtn2');
-    const nextBtn2 = document.getElementById('nextBtn2');
-    const slideWidth2 = slider2.querySelector('.slider-frame2').offsetWidth;
-    var currentIndex2 = {"currentIndex": 0};
-    const points2 = document.querySelectorAll('.point2');
-    
-    var touchStartX = 0;
-    prevBtn1.addEventListener('click', () => {
-      scrollToPreviousSlide(slider1, prevBtn1, nextBtn1, points1, slideWidth1);
-    });
-
-    nextBtn1.addEventListener('click', () => {
-      scrollToNextSlide(slider1, prevBtn1, nextBtn1, points1, slideWidth1);
-    });
-
-    slider1.addEventListener('touchstart', handleTouchStart, {passive: true});
-    slider1.addEventListener('touchend', (event) => {
-      handleTouchEnd(event, slider1, prevBtn1, nextBtn1, points1, slideWidth1);
-    });
-
-    slider1.addEventListener('scroll', (event) => {
-      //handleScroll(slider1, points1);
-    });
-
-
-    prevBtn2.addEventListener('click', () => {
-      scrollToPreviousSlide(slider2, prevBtn2, nextBtn2, points2, slideWidth2);
-    });
-
-    nextBtn2.addEventListener('click', () => {
-      scrollToNextSlide(slider2, prevBtn2, nextBtn2, points2, slideWidth2);
-    });
-
-    slider2.addEventListener('touchstart', handleTouchStart, {passive: true});
-    slider2.addEventListener('touchend', (event) => {
-      handleTouchEnd(event, slider2, prevBtn2, nextBtn2, points2, slideWidth2);
-    });
-
     window.onload = function() {
-      updateButtonStatus(slider1, prevBtn1, nextBtn1, points1);
-      slider2.scrollLeft = 0;
-      scrollToNextSlide(slider2, prevBtn2, nextBtn2, points2, slideWidth2);
-
     const userAgent = navigator.userAgent;
     const language = navigator.language;
     const platform = navigator.platform;
