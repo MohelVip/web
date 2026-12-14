@@ -419,29 +419,6 @@
     function makePhoneCall() {
         window.location.href = 'tel: +972525278860';
     }
-   
-    //Mobile Menu
-    document.addEventListener('click', function(event) {
-      var menuContainer = document.querySelector('.menu-side-mobile');
-      var toggleButton = document.querySelector('.toggle-button');
-      
-      if (!toggleButton.contains(event.target))  {
-        closeMenuOnScroll();
-      }
-    });
-      
-    function toggleMenu() {
-      var menuContainer = document.querySelector('.menu-side-mobile');
-      menuContainer.classList.toggle('show');
-      window.addEventListener('scroll', closeMenuOnScroll);
-    }
-
-    function closeMenuOnScroll() {
-      var menuContainer = document.querySelector('.menu-side-mobile');
-      menuContainer.classList.remove('show');
-      window.removeEventListener('scroll', closeMenuOnScroll);
-    }    
-
 </script>
 
 <body>
@@ -453,25 +430,24 @@
     
     <div class="container">
     
-        <div class="menu-side-mobile">
-            <div class="menu-item">
-                <a href="#menu-Contact">צור קשר</a>
-            </div>
-            <div class="menu-item">
-                <a href="#menu-Galery">גלריה</a>
-            </div>
-            <div class="menu-item">
-                <a href="#menu-Sheelot">שאלות ותשובות</a>
-            </div>
-            <div class="menu-item">
-                <a href="#menu-Hamlatsot">המלצות</a>
-            </div>
+        <dialog class="mobile-menu" id="mobile-menu" dir="rtl" aria-labelledby="mobile-menu-title">
+            <header class="mobile-menu__header">
+                <h2 id="mobile-menu-title">תפריט</h2>
+                <form method="dialog">
+                    <button class="mobile-menu__close" type="submit" data-mobile-menu-close aria-label="סגירת תפריט" autofocus>
+                        <span aria-hidden="true">×</span>
+                    </button>
+                </form>
+            </header>
+            <nav class="mobile-menu__links" aria-label="ניווט באתר">
+                <a class="mobile-menu__link" href="#menu-BritMila">ברית מילה</a>
+                <a class="mobile-menu__link" href="#menu-Hamlatsot">המלצות</a>
+                <a class="mobile-menu__link" href="#menu-Galery">גלריה</a>
+                <a class="mobile-menu__link" href="#menu-Sheelot">שאלות ותשובות</a>
+                <a class="mobile-menu__contact" href="#contact-section">יצירת קשר</a>
+            </nav>
+        </dialog>
 
-            <div class="menu-item">
-                <a href="#menu-BritMila">ברית מילה</a>
-            </div>
-        </div>
-    
         <div class="group1">
             <div class="group1-header">
                 <img class="headerTel" src="img/headerTel.webp" onclick="makePhoneCall()" alt="מוהל טלפון">
@@ -496,7 +472,9 @@
                 </div>
                 <img class="logo" src="img/logo.webp" alt="מוהל לברית">
                 <div class="menu-mobile">
-                    <img class="toggle-button" src="img/menuIcn.png" onclick="toggleMenu()" alt="menu">
+                    <button class="mobile-menu-trigger" type="button" data-mobile-menu-open aria-label="פתיחת תפריט" aria-haspopup="dialog" aria-controls="mobile-menu" aria-expanded="false">
+                        <img src="img/menuIcn.png" width="25" height="18" alt="">
+                    </button>
                 </div>
             </div>
             <div class="group1-container">
@@ -1092,7 +1070,7 @@
             </div>
         </div>
 
-        <div class="group-contact">
+        <div class="group-contact" id="contact-section">
             
 
             <div class="contact">
@@ -1135,6 +1113,52 @@
             <img class="imgTel" onclick="makePhoneCall()" src="img/footerTel.webp" alt="phone">
         </div>
     </div>
+<script>
+    (() => {
+        const opener = document.querySelector('[data-mobile-menu-open]');
+        const drawer = document.getElementById('mobile-menu');
+        const mobile = matchMedia('(max-width: 1199.98px)');
+        let restoreFocus = true;
+        let backdropPress = false;
+
+        function onBackdrop(event) {
+            return event.target === drawer && event.clientX < drawer.getBoundingClientRect().left;
+        }
+
+        opener.addEventListener('click', () => {
+            if (!mobile.matches || drawer.open) return;
+            restoreFocus = true;
+            backdropPress = false;
+            drawer.showModal();
+            opener.setAttribute('aria-expanded', 'true');
+        });
+
+        drawer.addEventListener('pointerdown', event => { backdropPress = onBackdrop(event); });
+        drawer.addEventListener('pointercancel', () => { backdropPress = false; });
+        drawer.addEventListener('click', event => {
+            if (event.target.closest('a[href^="#"]')) {
+                restoreFocus = false;
+                drawer.close();
+            } else if (backdropPress && onBackdrop(event)) {
+                drawer.close();
+            }
+            backdropPress = false;
+        });
+
+        drawer.addEventListener('close', () => {
+            opener.setAttribute('aria-expanded', 'false');
+            if (restoreFocus && mobile.matches) opener.focus({ preventScroll: true });
+        });
+
+        mobile.addEventListener('change', () => {
+            if (!mobile.matches && drawer.open) {
+                restoreFocus = false;
+                drawer.close();
+            }
+        });
+    })();
+</script>
+
 <script>
     document.querySelectorAll('[data-carousel]').forEach(carousel => {
         const track = carousel.querySelector('[data-carousel-track]');
