@@ -113,6 +113,7 @@
         }
 
         .reviews__slide {
+            position: relative;
             padding: clamp(16px, 2.2vw, 24px);
             border: 1px solid #d8e2ef;
             border-radius: 16px;
@@ -159,6 +160,137 @@
             font-size: 0.8125rem;
         }
 
+        .reviews__expand {
+            position: absolute;
+            inset-block-start: 2px;
+            inset-inline-end: 4px;
+            display: grid;
+            place-items: center;
+            width: 44px;
+            height: 44px;
+            padding: 0;
+            border: 0;
+            border-radius: 50%;
+            background: transparent;
+            color: #29568d;
+            font: 22px / 1 system-ui, sans-serif;
+            cursor: zoom-in;
+        }
+
+        .reviews__expand:hover {
+            background: #edf3fb;
+        }
+
+        .reviews__expand:focus-visible {
+            outline: 2px solid #29568d;
+            outline-offset: -2px;
+        }
+
+        .review-viewer__toolbar {
+            width: min(100%, 42rem);
+            margin-inline: auto;
+        }
+
+        .review-viewer__toolbar [data-review-next]::before {
+            transform: translateX(2px) rotate(225deg);
+        }
+
+        .review-viewer__content {
+            min-height: 0;
+            overflow: auto;
+            overscroll-behavior: contain;
+            touch-action: pan-y pinch-zoom;
+        }
+
+        .review-viewer__content:focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: -2px;
+        }
+
+        .review-viewer__content .reviews__figure {
+            box-sizing: border-box;
+            width: min(100%, 42rem);
+            margin-inline: auto;
+            padding: clamp(20px, 4vw, 36px);
+            border-radius: 16px;
+            background: #fff;
+            color: #071e4f;
+        }
+
+        .review-viewer__content .reviews__quote {
+            font-size: clamp(1.125rem, 2.6vw, 1.375rem);
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        .carousel__peek {
+            display: none;
+        }
+
+        @media (max-width: 699.98px) {
+            .carousel__track[data-carousel-peeks] {
+                --carousel-gap: 10px;
+                --carousel-peek: clamp(16px, 5.5vw, 24px);
+                --carousel-inset: calc(var(--carousel-peek) + var(--carousel-gap));
+                display: flex;
+                scroll-padding-inline: var(--carousel-inset);
+            }
+
+            [data-carousel="reviews"] .carousel__track[data-carousel-peeks] {
+                --carousel-gap: 8px;
+                --carousel-peek: clamp(14px, 4vw, 19px);
+            }
+
+            .carousel__track[data-carousel-peeks] > .carousel__slide {
+                flex: 0 0 calc(100% - var(--carousel-inset) - var(--carousel-inset));
+            }
+
+            .carousel__peek {
+                position: relative;
+                display: block;
+                box-sizing: border-box;
+                flex: 0 0 var(--carousel-peek);
+                align-self: stretch;
+                overflow: hidden;
+                border-radius: 16px;
+                background: #ebf0f7;
+                cursor: pointer;
+            }
+
+            [data-carousel="reviews"] .carousel__peek {
+                border: 1px solid #d8e2ef;
+                background: #fff;
+            }
+
+            [data-carousel="reviews"] .carousel__peek--previous {
+                border-inline-start: 0;
+                border-start-start-radius: 0;
+                border-end-start-radius: 0;
+            }
+
+            [data-carousel="reviews"] .carousel__peek--next {
+                border-inline-end: 0;
+                border-start-end-radius: 0;
+                border-end-end-radius: 0;
+            }
+
+            .carousel__peek img {
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+
+            .carousel__peek--previous img {
+                object-position: left center;
+            }
+
+            .carousel__peek--next img {
+                object-position: right center;
+            }
+        }
+
         @media (min-width: 700px) {
             .carousel__track {
                 --carousel-visible: 2;
@@ -183,7 +315,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
 
-    <title>ראובן בן יעקב – מוהל לברית מילה</title>
+    <title>מוהל רפואי – ראובן בן יעקב | mohel.vip</title>
     
     <meta name="description" content="ראובן בן יעקב, מוהל לברית מילה. ליווי המשפחה לפני הברית ואחריה, המלצות, שאלות נפוצות וסדר הברית בנוסח אשכנז ובנוסח עדות המזרח.">
 
@@ -774,6 +906,20 @@
             </div>
         </section>
 
+        <dialog class="gallery-viewer" id="review-viewer" dir="rtl" aria-label="המלצה בתצוגת קריאה">
+            <form class="gallery-viewer__toolbar review-viewer__toolbar" method="dialog">
+                <button class="gallery-viewer__close" type="submit" data-review-close aria-label="סגירה" autofocus>
+                    <span aria-hidden="true">×</span>
+                </button>
+                <div class="gallery-viewer__navigation" role="group" aria-label="ניווט בין המלצות" hidden>
+                    <button class="gallery-viewer__step" type="button" data-review-prev aria-label="ההמלצה הקודמת"></button>
+                    <button class="gallery-viewer__step" type="button" data-review-next aria-label="ההמלצה הבאה"></button>
+                </div>
+            </form>
+            <div class="review-viewer__content" role="region" aria-label="טקסט ההמלצה" tabindex="0"></div>
+            <span class="gallery-viewer__announcement" data-review-status role="status"></span>
+        </dialog>
+
         <dialog class="gallery-viewer" id="gallery-viewer" dir="rtl" aria-label="תמונה מהגלריה במסך מלא">
             <form class="gallery-viewer__toolbar" method="dialog">
                 <button class="gallery-viewer__close" type="submit" data-gallery-close aria-label="סגירה" autofocus>
@@ -1167,6 +1313,7 @@
         const previous = carousel.querySelector('[data-carousel-prev]');
         const next = carousel.querySelector('[data-carousel-next]');
         const announcement = carousel.querySelector('[data-carousel-announcement]');
+        const isGallery = carousel.dataset.carousel === 'gallery';
         const fitHeight = carousel.dataset.carousel === 'reviews';
         const describeSlide = fitHeight
             ? card => 'המלצה מאת ' + card.querySelector('.reviews__byline strong').textContent
@@ -1178,9 +1325,12 @@
         function getPosition() {
             const start = cards[0].getBoundingClientRect();
             const step = cards[1] ? start.right - cards[1].getBoundingClientRect().right : 0;
-            const visible = Math.min(cards.length, Number(getComputedStyle(track).getPropertyValue('--carousel-visible')));
+            const style = getComputedStyle(track);
+            const visible = Math.min(cards.length, Number(style.getPropertyValue('--carousel-visible')));
             const last = cards.length - visible;
-            const progress = step > 0 ? Math.min(last, Math.max(0, (start.right - track.getBoundingClientRect().right) / step)) : 0;
+            const inset = parseFloat(style.scrollPaddingInlineStart) || 0;
+            const snapStart = track.getBoundingClientRect().right - inset;
+            const progress = step > 0 ? Math.min(last, Math.max(0, (start.right - snapStart) / step)) : 0;
             return { step, visible, last, progress, current: Math.round(progress) };
         }
 
@@ -1211,6 +1361,179 @@
             const target = (requested + positions) % positions;
             const smooth = animate && requested === target && !reducedMotion.matches;
             track.scrollTo({ left: -target * step, behavior: smooth ? 'smooth' : 'auto' });
+        }
+
+        function addSidePreviews() {
+            function makePreview(card, side) {
+                const preview = document.createElement('li');
+                preview.className = 'carousel__peek carousel__peek--' + side;
+                preview.setAttribute('aria-hidden', 'true');
+                if (isGallery) {
+                    const photo = card.querySelector('img').cloneNode(false);
+                    photo.alt = '';
+                    preview.append(photo);
+                }
+                return preview;
+            }
+
+            const previousPreview = makePreview(cards[cards.length - 1], 'previous');
+            const nextPreview = makePreview(cards[0], 'next');
+            track.prepend(previousPreview);
+            track.append(nextPreview);
+            track.setAttribute('data-carousel-peeks', '');
+
+            const mobile = matchMedia('(max-width: 699.98px)');
+            track.addEventListener('click', event => {
+                if (!mobile.matches) return;
+                const slide = event.target.closest('.carousel__slide, .carousel__peek');
+                if (slide?.parentElement !== track) return;
+
+                const index = cards.indexOf(slide);
+                if (index >= 0) {
+                    const trackRect = track.getBoundingClientRect();
+                    const slideRect = slide.getBoundingClientRect();
+                    const trackCenter = trackRect.left + trackRect.width / 2;
+                    const slideCenter = slideRect.left + slideRect.width / 2;
+                    if (Math.abs(slideCenter - trackCenter) <= 3) return;
+                }
+
+                // Keep the gallery viewer closed while a side preview is selected.
+                event.stopPropagation();
+                if (slide === previousPreview) move(() => -1);
+                else if (slide === nextPreview) move((current, last) => last + 1);
+                else move(() => index);
+            }, { capture: true });
+        }
+
+        function addReviewViewer() {
+            const viewer = document.getElementById('review-viewer');
+            if (typeof viewer.showModal !== 'function') return;
+            const content = viewer.querySelector('.review-viewer__content');
+            const navigation = viewer.querySelector('.gallery-viewer__navigation');
+            const status = viewer.querySelector('[data-review-status]');
+            let opener;
+            let pointerStart;
+            let dragged = false;
+            let current = 0;
+            let swipeStart;
+
+            navigation.hidden = cards.length < 2;
+
+            function showReview(index) {
+                current = index;
+                const card = cards[current];
+                const title = describeSlide(card);
+                viewer.setAttribute('aria-label', title);
+                content.replaceChildren(card.querySelector('.reviews__figure').cloneNode(true));
+                if (!viewer.open) viewer.showModal();
+                content.scrollTop = 0;
+                status.textContent = title;
+            }
+
+            function moveReview(step) {
+                if (!viewer.open || cards.length < 2) return;
+                showReview((current + step + cards.length) % cards.length);
+            }
+
+            for (const card of cards) {
+                const button = document.createElement('button');
+                button.className = 'reviews__expand';
+                button.type = 'button';
+                button.textContent = '⤢';
+                button.setAttribute('aria-label', 'פתיחת ' + describeSlide(card));
+                button.setAttribute('aria-haspopup', 'dialog');
+                button.setAttribute('aria-controls', viewer.id);
+                card.prepend(button);
+            }
+
+            track.addEventListener('pointerdown', event => {
+                pointerStart = { id: event.pointerId, x: event.clientX, y: event.clientY };
+                dragged = false;
+            }, { passive: true });
+
+            track.addEventListener('pointermove', event => {
+                if (event.pointerId !== pointerStart?.id || !event.buttons || dragged) return;
+                dragged = Math.hypot(event.clientX - pointerStart.x, event.clientY - pointerStart.y) > 6;
+            }, { passive: true });
+
+            track.addEventListener('click', event => {
+                const card = event.target.closest('.reviews__slide');
+                if (!card || viewer.open || (event.detail > 0 && dragged)) return;
+                const button = card.querySelector('.reviews__expand');
+                if (event.target !== button && window.getSelection()?.isCollapsed === false) return;
+
+                opener = button;
+                showReview(cards.indexOf(card));
+            });
+
+            viewer.querySelector('[data-review-prev]').addEventListener('click', () => moveReview(-1));
+            viewer.querySelector('[data-review-next]').addEventListener('click', () => moveReview(1));
+            viewer.addEventListener('keydown', event => {
+                if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+                if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+                event.preventDefault();
+                moveReview(event.key === 'ArrowLeft' ? 1 : -1);
+            });
+
+            content.addEventListener('pointerdown', event => {
+                if (event.pointerType !== 'touch') return;
+                swipeStart = event.isPrimary ? { id: event.pointerId, x: event.clientX, y: event.clientY } : undefined;
+            });
+
+            content.addEventListener('pointerup', event => {
+                if (event.pointerId !== swipeStart?.id) return;
+                const x = event.clientX - swipeStart.x;
+                const y = event.clientY - swipeStart.y;
+                swipeStart = undefined;
+                if (window.getSelection()?.isCollapsed === false) return;
+                if (Math.abs(x) >= 45 && Math.abs(x) > 1.5 * Math.abs(y)) moveReview(x > 0 ? 1 : -1);
+            });
+
+            content.addEventListener('pointercancel', () => { swipeStart = undefined; });
+            viewer.addEventListener('close', () => {
+                swipeStart = undefined;
+                opener?.focus({ preventScroll: true });
+            });
+        }
+
+        function startAutoplay(interval) {
+            const wide = matchMedia('(min-width: 700px)');
+            const events = new AbortController();
+            const { signal } = events;
+            let visible = false;
+            let timer;
+
+            const observer = new IntersectionObserver(([entry]) => {
+                visible = entry.intersectionRatio >= 0.6;
+                updateTimer();
+            }, { threshold: 0.6 });
+
+            function stop() {
+                clearInterval(timer);
+                observer.disconnect();
+                events.abort();
+            }
+
+            function canAdvance() {
+                return !signal.aborted && visible && !wide.matches && !reducedMotion.matches && !document.hidden;
+            }
+
+            function updateTimer() {
+                clearInterval(timer);
+                if (!canAdvance()) return;
+                timer = setInterval(() => {
+                    if (canAdvance()) move(current => current + 1);
+                }, interval);
+            }
+
+            carousel.addEventListener('pointerdown', stop, { passive: true, signal });
+            carousel.addEventListener('wheel', stop, { passive: true, signal });
+            carousel.addEventListener('focusin', stop, { signal });
+            carousel.addEventListener('click', stop, { capture: true, signal });
+            document.addEventListener('visibilitychange', updateTimer, { signal });
+            wide.addEventListener('change', updateTimer, { signal });
+            reducedMotion.addEventListener('change', updateTimer, { signal });
+            observer.observe(track);
         }
 
         function rememberEdgeTouch(event) {
@@ -1258,6 +1581,8 @@
         }
 
         if (!cards.length) return;
+        if ((isGallery || fitHeight) && cards.length > 1) addSidePreviews();
+        if (fitHeight) addReviewViewer();
         previous.addEventListener('click', () => move(current => current - 1));
         next.addEventListener('click', () => move(current => current + 1));
         track.addEventListener('scroll', scheduleUpdate, { passive: true });
@@ -1282,6 +1607,9 @@
         }
         window.addEventListener('resize', scheduleUpdate, { passive: true });
         update();
+        if ((isGallery || fitHeight) && cards.length > 1 && 'IntersectionObserver' in window) {
+            startAutoplay(fitHeight ? 10000 : 6000);
+        }
     });
 </script>
 
